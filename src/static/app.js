@@ -866,3 +866,63 @@ document.addEventListener("DOMContentLoaded", () => {
   initializeFilters();
   fetchActivities();
 });
+// Dark mode functionality
+function initializeThemeToggle() {
+  const toggle = document.getElementById("theme-toggle");
+
+  if (!toggle) return;
+
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+
+    document.documentElement.dataset.theme = theme;
+
+    toggle.textContent = isDark
+      ? "☀️ Light Mode"
+      : "🌙 Dark Mode";
+
+    toggle.setAttribute("aria-pressed", String(isDark));
+  }
+
+  let savedTheme;
+
+  try {
+    savedTheme = localStorage.getItem("school-theme");
+  } catch {
+    savedTheme = null;
+  }
+
+  const preferredTheme = window.matchMedia(
+    "(prefers-color-scheme: dark)"
+  ).matches ? "dark" : "light";
+
+  applyTheme(
+    savedTheme === "dark" || savedTheme === "light"
+      ? savedTheme
+      : preferredTheme
+  );
+
+  toggle.addEventListener("click", () => {
+    const nextTheme =
+      document.documentElement.dataset.theme === "dark"
+        ? "light"
+        : "dark";
+
+    applyTheme(nextTheme);
+
+    try {
+      localStorage.setItem("school-theme", nextTheme);
+    } catch {
+      // Theme switching still works without browser storage.
+    }
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initializeThemeToggle
+  );
+} else {
+  initializeThemeToggle();
+}

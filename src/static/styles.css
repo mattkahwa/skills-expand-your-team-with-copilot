@@ -664,3 +664,90 @@ footer {
 #logout-button:hover {
   background-color: rgba(255, 255, 255, 0.3);
 }
+/* Theme controls */
+#user-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#theme-toggle {
+  cursor: pointer;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+#theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Dark mode colour palette */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #101522;
+  --surface: #1b2335;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --border: #3b475e;
+  --border-light: #303b50;
+  --border-focus: #93c5fd;
+  --primary: #3446a3;
+  --primary-light: #485ab9;
+  --primary-dark: #243486;
+  --primary-text: #ffffff;
+  --success: #86efac;
+  --success-light: #143426;
+  --warning: #fcd34d;
+  --warning-light: #422f12;
+  --error: #fca5a5;
+  --error-light: #451e27;
+  --info: #93c5fd;
+  --info-light: #172f4d;
+}
+
+[data-theme="dark"] section h3,
+[data-theme="dark"] .sidebar-filters h3,
+[data-theme="dark"] .activity-card h4,
+[data-theme="dark"] .participants-list h5,
+[data-theme="dark"] #login-modal .modal-content h3 {
+  color: #a5b4fc;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background-color: var(--background);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] input::placeholder {
+  color: var(--text-secondary);
+}
+
+body,
+section,
+.activity-card,
+.sidebar-filters,
+.modal-content {
+  transition: background-color 0.25s, color 0.25s;
+}
+
+@media (max-width: 900px) {
+  #user-controls {
+    position: static;
+    margin-top: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  section,
+  .activity-card,
+  .sidebar-filters,
+  .modal-content {
+    transition: none;
+  }
+}
